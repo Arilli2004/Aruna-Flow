@@ -1,0 +1,93 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory-50);
+    color: var(--color-ink-900);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-ivory-50);
+    color: var(--color-ink-900);
+    line-height: 1.6;
+  }
+
+  /* Accessible visible focus rings across light and dark surfaces */
+  :focus-visible {
+    outline: 2px solid var(--color-maroon-700);
+    outline-offset: 2px;
+  }
+
+  .focus-on-dark:focus-visible {
+    outline: 2px solid #fde68a;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
+}
+
+/* Subtle architectural stone grid pattern */
+.stone-lattice-bg {
+  background-image: linear-gradient(to right, rgba(179, 139, 69, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(179, 139, 69, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Government Proposal Print Stylesheet */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-card {
+    border: 1px solid #bdb6a8 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  a {
+    color: #351317 !important;
+    text-decoration: underline;
+  }
+}

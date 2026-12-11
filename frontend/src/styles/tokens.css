@@ -1,0 +1,43 @@
+:root {
+  /* Primary Brand — Annamalaiyar Stone & Maroon */
+  --color-maroon-950: #240c0f;
+  --color-maroon-900: #351317;
+  --color-maroon-700: #5a1f25;
+  --color-gold-700: #7d5c24;
+  --color-gold-600: #9a7432;
+  --color-gold-500: #b38b45;
+  --color-gold-200: #f2e2bc;
+
+  /* Background Surfaces — Warm Ivory & Soft Stone */
+  --color-ivory-50: #f7f4ed;
+  --color-ivory-100: #f2ede2;
+  --color-stone-200: #eae5d9;
+  --color-stone-300: #dcd5c7;
+  --color-surface: #ffffff;
+
+  /* Ink & Borders */
+  --color-ink-900: #252525;
+  --color-ink-600: #57534e;
+  --color-ink-500: #737373;
+
+  /* Operational Status Tokens */
+  --status-success-fg: #166534;
+  --status-success-bg: #dcfce7;
+  --status-success-border: #86efac;
+
+  --status-warning-fg: #92400e;
+  --status-warning-bg: #fef3c7;
+  --status-warning-border: #fcd34d;
+
+  --status-critical-fg: #991b1b;
+  --status-critical-bg: #fee2e2;
+  --status-critical-border: #fca5a5;
+
+  --status-info-fg: #1e40af;
+  --status-info-bg: #dbeafe;
+  --status-info-border: #93c5fd;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --font-tamil: 'Noto Sans Tamil', 'Latha', 'Inter', sans-serif;
+}
