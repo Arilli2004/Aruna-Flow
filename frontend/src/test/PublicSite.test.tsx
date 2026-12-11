@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider } from '../context/AuthContext';
@@ -89,13 +89,14 @@ describe('ARUNA FLOW Public Presentation Website', () => {
     }
   });
 
-  it('generates local evaluation summary on /contact and navigates across platform switcher', async () => {
+  it('generates local evaluation summary on /contact and navigates across workspace switcher', async () => {
     const user = userEvent.setup();
     renderAt('/contact');
 
-    expect(screen.getByRole('link', { name: /Operations \(\/admin\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Devotee Portal \(\/devotee\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Simulation Lab \(\/simulation\)/i })).toBeInTheDocument();
+    const workspaceNav = screen.getByRole('navigation', { name: /Primary workspaces/i });
+    expect(within(workspaceNav).getByRole('link', { name: /Control Room/i })).toBeInTheDocument();
+    expect(within(workspaceNav).getByRole('link', { name: /Devotee Services/i })).toBeInTheDocument();
+    expect(within(workspaceNav).getByRole('link', { name: /Crowd Planner/i })).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/Reviewer Department/i), 'HR&CE Tiruvannamalai');
     await user.click(screen.getByRole('button', { name: /Generate Local Evaluation Summary/i }));

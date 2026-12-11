@@ -216,8 +216,8 @@ describe('ARUNA FLOW Connected Applications (/admin, /devotee, /simulation)', ()
   it('renders baseline vs ARUNA FLOW comparison results on /simulation', async () => {
     renderApp('/simulation');
     await waitFor(() => {
-      expect(screen.getByText(/112%/i)).toBeInTheDocument();
-      expect(screen.getByText(/82\.5%/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/112%/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/82\.5%/i).length).toBeGreaterThanOrEqual(1);
     });
   });
 });

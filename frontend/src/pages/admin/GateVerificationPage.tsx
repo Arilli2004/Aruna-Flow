@@ -13,6 +13,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { advancedApi } from '../../services/advancedApi';
 import { ApiError } from '../../services/api';
+import { humanizeCategory, humanizeRole, humanizeTokenStatus } from '../../utils/labels';
 import type { BookingRecord, GirivalamCheckpointInfo } from '../../types/advanced';
 
 interface OfflineScanItem {
@@ -265,7 +266,7 @@ export function GateVerificationPage() {
             Staff Verification Terminal
           </h1>
           <p className="text-xs text-ivory-100/85">
-            Signed in as <strong>{session.user.displayName}</strong> ({session.user.role})
+            Signed in as <strong>{session.user.displayName}</strong> ({humanizeRole(session.user.role)})
           </p>
         </div>
 
@@ -415,11 +416,11 @@ export function GateVerificationPage() {
                   <div>
                     <span className="font-mono text-sm font-bold text-maroon-900">{verifiedData.booking.bookingRef}</span>
                     <span className="ml-2 rounded bg-stonebg-200 px-2 py-0.5 text-xs font-bold">
-                      {verifiedData.booking.categoryId}
+                      {humanizeCategory(verifiedData.booking.categoryId)}
                     </span>
                   </div>
                   <span className="rounded bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-900">
-                    {verifiedData.booking.tokenStatus}
+                    {humanizeTokenStatus(verifiedData.booking.tokenStatus)}
                   </span>
                 </div>
 

@@ -18,6 +18,7 @@ import { useLiveOperationsData } from '../../hooks/useLiveZones';
 import { api, ApiError } from '../../services/api';
 import { advancedApi } from '../../services/advancedApi';
 import { StatusIndicatorBadge, type OperationalStatus } from '../../components/ui/Badges';
+import { humanizeRecommendation, humanizeRole } from '../../utils/labels';
 import { AdminLoginGate } from './AdminLoginGate';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
 import { AdminSchedulePanel } from './AdminSchedulePanel';
@@ -180,11 +181,11 @@ export function AdminDashboardPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Control Room Header */}
-      <header className="rounded-lg border border-stonebg-300 bg-white p-5 shadow-stone flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <header className="rounded-xl border border-stonebg-300 bg-white p-5 sm:p-6 shadow-stone flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded bg-maroon-700 px-2.5 py-0.5 text-[11px] font-bold text-gold-200">
-              SIMULATED CONTROL ROOM
+              DEMONSTRATION CONTROL ROOM
             </span>
             <span
               className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-semibold ${
@@ -194,17 +195,17 @@ export function AdminDashboardPage() {
               }`}
             >
               {wsState === 'connected' ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
-              <span>{wsState === 'connected' ? 'LIVE WS' : 'REST POLLING'}</span>
+              <span>{wsState === 'connected' ? 'Live Connected' : 'Standard Refresh'}</span>
             </span>
             <span className="rounded border border-stonebg-300 bg-ivory-50 px-2.5 py-0.5 text-[11px] font-semibold text-maroon-900">
-              Role: {session.user.role}
+              {humanizeRole(session.user.role)}
             </span>
           </div>
           <h1 className="mt-2 text-2xl font-bold text-maroon-900">
             Temple Crowd Operations Dashboard
           </h1>
           <p className="text-xs text-ink-600">
-            Signed in as <strong>{session.user.displayName}</strong> • All telemetry and capacities are prototype demonstrations.
+            Signed in as <strong>{session.user.displayName}</strong> • Demonstration figures shown below are simulated.
           </p>
         </div>
 
@@ -462,10 +463,10 @@ export function AdminDashboardPage() {
 
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span>
-                    Advisory: <strong className="text-maroon-900">{z.recommendedAction}</strong>
+                    Guidance: <strong className="text-maroon-900">{humanizeRecommendation(z.recommendedAction)}</strong>
                   </span>
                   <span className="text-ink-500 tabular-nums">
-                    Updated {new Date(z.recordedAt).toLocaleTimeString()} ({z.sourceMode})
+                    Updated {new Date(z.recordedAt).toLocaleTimeString()} ({z.sourceMode === 'MANUAL' ? 'Manual Count' : 'Simulated'})
                   </span>
                 </div>
               </article>

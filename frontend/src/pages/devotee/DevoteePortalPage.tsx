@@ -3,6 +3,7 @@ import { Accessibility, CheckCircle2, Clock, Globe, Info, Search, Users } from '
 import { useLanguage } from '../../context/LanguageContext';
 import { api, ApiError } from '../../services/api';
 import { DevoteeBookingWizard } from './DevoteeBookingWizard';
+import { humanizeTokenStatus } from '../../utils/labels';
 import type { DevoteeToken } from '../../types/platform';
 
 const TOKEN_STATES: DevoteeToken['status'][] = [
@@ -257,7 +258,7 @@ export function DevoteePortalPage() {
                   <div className="text-3xl font-bold text-maroon-900 tabular-nums">{activeToken.tokenNumber}</div>
                 </div>
                 <span className="rounded-md bg-maroon-700 px-3 py-1.5 text-xs font-bold text-gold-200">
-                  {activeToken.status}
+                  {humanizeTokenStatus(activeToken.status)}
                 </span>
               </div>
 
