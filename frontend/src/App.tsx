@@ -15,6 +15,9 @@ import { ResearchPage } from './pages/public/ResearchPage';
 import { ContactPage } from './pages/public/ContactPage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AdminLoginPage } from './pages/admin/AdminLoginPage';
+import { GateVerificationPage } from './pages/admin/GateVerificationPage';
+import { DevoteeLoginPage } from './pages/devotee/DevoteeLoginPage';
 import { DevoteePortalPage } from './pages/devotee/DevoteePortalPage';
 import { SimulationLabPage } from './pages/simulation/SimulationLabPage';
 
@@ -33,7 +36,10 @@ export function AppRoutes() {
         <Route path="/research" element={<ResearchPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/admin" element={<AdminDashboardPage />} />
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route path="/admin/verification" element={<GateVerificationPage />} />
         <Route path="/devotee" element={<DevoteePortalPage />} />
+        <Route path="/devotee/login" element={<DevoteeLoginPage />} />
         <Route path="/simulation" element={<SimulationLabPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

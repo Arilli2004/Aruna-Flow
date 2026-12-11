@@ -1,9 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   CheckCircle2,
   Compass,
   LogOut,
+  QrCode,
   RefreshCw,
   ShieldAlert,
   Sliders,
@@ -14,12 +16,16 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useLiveOperationsData } from '../../hooks/useLiveZones';
 import { api, ApiError } from '../../services/api';
+import { advancedApi } from '../../services/advancedApi';
 import { StatusIndicatorBadge, type OperationalStatus } from '../../components/ui/Badges';
 import { AdminLoginGate } from './AdminLoginGate';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
+import { AdminSchedulePanel } from './AdminSchedulePanel';
+import { AdminStaffPanel } from './AdminStaffPanel';
+import type { AdvancedAdminDashboard } from '../../types/advanced';
 import type { AuditLogEntry } from '../../types/platform';
 
-type AdminTab = 'overview' | 'zones' | 'guardian' | 'admission' | 'incidents' | 'analytics';
+type AdminTab = 'overview' | 'schedule' | 'zones' | 'guardian' | 'admission' | 'incidents' | 'staff' | 'analytics';
 
 const GUIDED_TOUR_STEPS: Array<{ tab: AdminTab; title: string; detail: string }> = [
   {
@@ -56,7 +62,15 @@ function mapQueueState(state: string): OperationalStatus {
 }
 
 export function AdminDashboardPage() {
-  const { session, isReadOnlyReviewer, canOperate, canConfigureZones, logout } = useAuth();
+  const {
+    session,
+    isReadOnlyReviewer,
+    canOperate,
+    canConfigureZones,
+    canConfigureSchedule,
+    canManageStaff,
+    logout,
+  } = useAuth();
   const { zones, summary, admissions, incidents, history, health, wsState, loading, error, refreshAll } =
     useLiveOperationsData();
 
@@ -65,6 +79,7 @@ export function AdminDashboardPage() {
   const [tourIndex, setTourIndex] = useState(0);
   const [actionMsg, setActionMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
+  const [advDash, setAdvDash] = useState<AdvancedAdminDashboard | null>(null);
 
   // Forms state
   const [selectedZoneId, setSelectedZoneId] = useState('Z1');
@@ -81,8 +96,11 @@ export function AdminDashboardPage() {
   const [incDesc, setIncDesc] = useState('');
 
   useEffect(() => {
-    if (session?.accessToken && (session.user.role === 'ADMIN' || session.user.role === 'SUPERVISOR' || session.user.role === 'GOV_REVIEWER')) {
-      void api.getAuditLogs(session.accessToken).then(setAuditLogs).catch(() => {});
+    if (session?.accessToken) {
+      void advancedApi.getAdminDashboard(session.accessToken).then(setAdvDash).catch(() => {});
+      if (['ADMIN', 'TEMPLE_ADMIN', 'SUPERVISOR', 'QUEUE_SUPERVISOR', 'GOV_REVIEWER'].includes(session.user.role)) {
+        void api.getAuditLogs(session.accessToken).then(setAuditLogs).catch(() => {});
+      }
     }
   }, [session, zones]);
 
@@ -191,6 +209,13 @@ export function AdminDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/admin/verification"
+            className="inline-flex items-center gap-1.5 rounded-md border border-maroon-700 bg-white px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-maroon-50"
+          >
+            <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>QR &amp; Checkpoints</span>
+          </Link>
           <button
             type="button"
             onClick={() => {
@@ -310,10 +335,12 @@ export function AdminDashboardPage() {
         {(
           [
             { id: 'overview', label: 'Overview & Live Monitor' },
+            { id: 'schedule', label: 'Live Schedule & Accessibility' },
             { id: 'zones', label: 'Queue Zones & Manual Tally' },
             { id: 'guardian', label: 'Sanctum Guardian & Resilience' },
             { id: 'admission', label: 'Admission Control' },
             { id: 'incidents', label: `Incidents (${openIncidents.length})` },
+            { id: 'staff', label: 'Staff & Security Logs' },
             { id: 'analytics', label: 'Analytics & Audit Log' },
           ] as const
         ).map((tab) => (
@@ -341,6 +368,25 @@ export function AdminDashboardPage() {
       {/* TAB 1: OVERVIEW */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
+          {advDash && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+              {[
+                { label: 'Total Bookings', val: advDash.metrics.totalRegistrations },
+                { label: 'Free General', val: advDash.metrics.freeDarshanRegistrations },
+                { label: 'Special ₹50 (Demo)', val: advDash.metrics.specialCategoryRegistrations },
+                { label: 'Girivalam', val: advDash.metrics.girivalamDevotees },
+                { label: 'Direct Darshan', val: advDash.metrics.directDarshanDevotees },
+                { label: 'Senior Assist', val: advDash.metrics.seniorAssistanceRequests },
+                { label: 'Group Bookings', val: advDash.metrics.groupRegistrations },
+                { label: 'Capacity Shortage', val: advDash.metrics.capacityShortagePending },
+              ].map((m) => (
+                <div key={m.label} className="rounded border border-stonebg-300 bg-ivory-50 p-3">
+                  <div className="text-[10px] font-bold uppercase text-ink-600">{m.label} (DEMO)</div>
+                  <div className="mt-1 text-xl font-bold text-maroon-900 tabular-nums">{m.val}</div>
+                </div>
+              ))}
+            </div>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
@@ -836,6 +882,14 @@ export function AdminDashboardPage() {
       {/* TAB 6: ANALYTICS & AUDIT LOG */}
       {activeTab === 'analytics' && (
         <AdminAnalyticsPanel zones={zones} history={history} auditLogs={auditLogs} />
+      )}
+
+      {activeTab === 'schedule' && (
+        <AdminSchedulePanel token={session.accessToken} canConfigureSchedule={canConfigureSchedule} />
+      )}
+
+      {activeTab === 'staff' && (
+        <AdminStaffPanel token={session.accessToken} canManageStaff={canManageStaff} />
       )}
     </div>
   );

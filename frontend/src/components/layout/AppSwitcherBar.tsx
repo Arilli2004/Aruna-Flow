@@ -4,7 +4,10 @@ import { Activity, FlaskConical, Globe2, Smartphone } from 'lucide-react';
 const PLATFORM_APPS = [
   { to: '/', label: 'Public Presentation', icon: Globe2, publicMatch: true },
   { to: '/admin', label: 'Operations (/admin)', icon: Activity, publicMatch: false },
+  { to: '/admin/verification', label: 'QR Gate (/admin/verification)', icon: Activity, publicMatch: false },
   { to: '/devotee', label: 'Devotee Portal (/devotee)', icon: Smartphone, publicMatch: false },
+  { to: '/devotee/login', label: 'Devotee Login', icon: Smartphone, publicMatch: false },
+  { to: '/admin/login', label: 'Staff Login', icon: Activity, publicMatch: false },
   { to: '/simulation', label: 'Simulation Lab (/simulation)', icon: FlaskConical, publicMatch: false },
 ];
 
@@ -24,7 +27,13 @@ export function AppSwitcherBar() {
         <nav aria-label="Platform module switcher" className="flex flex-wrap items-center gap-1.5">
           {PLATFORM_APPS.map((app) => {
             const Icon = app.icon;
-            const active = app.publicMatch ? !isAppRoute : location.pathname.startsWith(app.to);
+            const active = app.publicMatch
+              ? !isAppRoute
+              : app.to === '/admin'
+              ? location.pathname === '/admin'
+              : app.to === '/devotee'
+              ? location.pathname === '/devotee'
+              : location.pathname.startsWith(app.to);
             return (
               <NavLink
                 key={app.to}

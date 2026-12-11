@@ -8,6 +8,7 @@ venv/
 
 # Builds & caches
 frontend/dist/
+*.tsbuildinfo
 .vite/
 .pytest_cache/
 coverage/

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Accessibility, CheckCircle2, Clock, Globe, Info, Search, Users } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { api, ApiError } from '../../services/api';
+import { DevoteeBookingWizard } from './DevoteeBookingWizard';
 import type { DevoteeToken } from '../../types/platform';
 
 const TOKEN_STATES: DevoteeToken['status'][] = [
@@ -121,6 +122,9 @@ export function DevoteePortalPage() {
           {error}
         </div>
       )}
+
+      {/* 5-Step Girivalam-Aware Registration Wizard & Account Portal */}
+      <DevoteeBookingWizard />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Registration Form (Large Touch Targets >= 48px) */}

@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from app.api.v1 import admission, analytics, auth, incidents, simulation, telemetry, tokens, zones
+from app.api.advanced import admin_portal, bookings, devotees, girivalam, verification
 from app.api.ws import live_hub
 from app.config import get_settings
 from app.database import Base, SessionLocal, engine
@@ -111,6 +112,14 @@ def create_app() -> FastAPI:
     app.include_router(telemetry.router, prefix=api_prefix)
     app.include_router(simulation.router, prefix=api_prefix)
     app.include_router(analytics.router, prefix=api_prefix)
+
+    # Part 10 modular endpoints mounted cleanly under /api
+    app.include_router(devotees.router, prefix="/api")
+    app.include_router(bookings.bookings_router, prefix="/api")
+    app.include_router(bookings.scheduling_router, prefix="/api")
+    app.include_router(girivalam.router, prefix="/api")
+    app.include_router(verification.router, prefix="/api")
+    app.include_router(admin_portal.router, prefix="/api")
 
     @app.websocket("/ws/live")
     async def websocket_live(websocket: WebSocket):
